@@ -7,16 +7,18 @@ import Contact from './components/Contact'
 import OpenSource from './components/opensource'
 import Achievements from './components/achievements'
 import Certifications from './components/Certifications'
+import Internship from './components/internship'
 
 export default function App() {
   return (
-    <div className="noise min-h-screen">
+    <div className="min-h-screen noise">
       
       <Navbar />
       <main>
         <Hero />
         <About />
         <Skills />
+        <Internship/>
         <Projects />
         <OpenSource />
         <Certifications />
