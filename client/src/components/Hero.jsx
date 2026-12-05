@@ -134,7 +134,7 @@ export default function Hero() {
             <p className="max-w-md text-[15px] leading-relaxed text-gray-400 font-light">
               I build end-to-end products, from FastAPI and Node backends to Next.js frontends,
               with a focus on Generative AI: multi-agent systems, RAG pipelines, and
-              LLMs fine-tuned for Hinglish NLP research.
+             fine-tuned LLMs
             </p>
 
             <div className="hero-badge">
