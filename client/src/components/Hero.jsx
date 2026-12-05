@@ -3,8 +3,9 @@ import profilePic from '../assets/PortfolioPicture.jpeg'
 
 const roles = [
   'Full Stack Developer',
-  'AI & GenAI Enthusiast',
-  'MERN Stack Engineer',
+  'GenAI & Agentic AI Developer',
+  'NLP Researcher',
+  'RAG & LLM Fine-tuning',
   'Next.js Developer',
 ]
 
@@ -78,6 +79,21 @@ export default function Hero() {
           animation: borderSpin 6s linear infinite;
           box-shadow: 0 0 30px rgba(129, 140, 248, 0.1);
         }
+
+        .hero-badge {
+          font-family: 'DM Mono', monospace;
+          font-size: 10px;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          font-weight: 300;
+          color: rgba(216,180,254,0.7);
+          background: rgba(192,132,252,0.08);
+          border: 1px solid rgba(192,132,252,0.18);
+          border-radius: 999px;
+          padding: 7px 14px;
+          width: fit-content;
+          line-height: 1.4;
+        }
       `}</style>
 
       <section className="relative flex items-center min-h-[90vh] overflow-hidden pt-24 pb-16">
@@ -91,14 +107,14 @@ export default function Hero() {
           background: 'radial-gradient(circle, rgba(192,132,252,0.05) 0%, transparent 60%)',
         }} />
 
-        <div className="grid items-center w-full max-w-5xl gap-16 px-6 mx-auto md:grid-cols-2 relative z-10">
+        <div className="relative z-10 grid items-center w-full max-w-5xl gap-16 px-6 mx-auto md:grid-cols-2">
 
           {/* LEFT */}
           <div className="flex flex-col gap-6">
             <div className="inline-flex items-center gap-3">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              <span className="relative flex w-2 h-2">
+                <span className="absolute inline-flex w-full h-full rounded-full opacity-75 animate-ping bg-emerald-400"></span>
+                <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-500"></span>
               </span>
               <span className="text-[11px] tracking-widest uppercase text-emerald-400/90 font-medium font-mono">
                 Open to internships
@@ -115,22 +131,27 @@ export default function Hero() {
               <span className="animate-pulse">|</span>
             </p>
 
-            <p className="max-w-sm text-[15px] leading-relaxed text-gray-400 font-light">
-              Building thoughtful applications from backend to frontend —
-              with a growing passion for Generative AI.
+            <p className="max-w-md text-[15px] leading-relaxed text-gray-400 font-light">
+              I build end-to-end products, from FastAPI and Node backends to Next.js frontends,
+              with a focus on Generative AI: multi-agent systems, RAG pipelines, and
+              LLMs fine-tuned for Hinglish NLP research.
             </p>
 
-            <div className="flex gap-4 pt-6">
+            <div className="hero-badge">
+              National Finalist · Harit Manthan Hackathon 2026
+            </div>
+
+            <div className="flex gap-4 pt-4">
               <a href="#projects" className="px-7 py-3 text-sm font-semibold transition-all duration-300 rounded-full bg-white text-black hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.3)]">
                 View Projects
               </a>
-              <a href="#contact" className="px-7 py-3 text-sm font-semibold transition-all duration-300 border rounded-full bg-white/5 border-white/20 text-white hover:bg-white/10 hover:border-white/40 hover:scale-105 backdrop-blur-md">
+              <a href="#contact" className="py-3 text-sm font-semibold text-white transition-all duration-300 border rounded-full px-7 bg-white/5 border-white/20 hover:bg-white/10 hover:border-white/40 hover:scale-105 backdrop-blur-md">
                 Contact
               </a>
             </div>
           </div>
 
-    
+          {/* RIGHT — photo */}
           <div className="flex justify-center">
             <div className="relative w-56 h-72">
 
@@ -142,8 +163,8 @@ export default function Hero() {
                   className="w-full h-full rounded-2xl"
                   style={{
                     objectFit: 'cover',
-                    objectPosition: 'center 75%', 
-                    transform: 'scale(1.9)',      
+                    objectPosition: 'center 75%',
+                    transform: 'scale(1.9)',
                     border: '1px solid rgba(255,255,255,0.1)',
                     boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
                   }}

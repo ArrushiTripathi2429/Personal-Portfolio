@@ -1,36 +1,66 @@
 import { useEffect, useRef } from "react";
 
+// Builds the same colour set the original cards used, from two RGB triples
+const palette = (base, light, dot) => ({
+  bg: `rgba(${base},0.08)`,
+  border: `rgba(${base},0.2)`,
+  accent: `rgba(${light},0.85)`,
+  dot,
+  chipBg: `rgba(${base},0.1)`,
+  chipBorder: `rgba(${base},0.22)`,
+  chipText: `rgba(${light},0.8)`,
+});
+
 const groups = [
   {
     label: "Languages",
     icon: "{ }",
-    color: { bg: "rgba(129,140,248,0.08)", border: "rgba(129,140,248,0.2)", accent: "rgba(165,180,252,0.85)", dot: "#818cf8", chipBg: "rgba(129,140,248,0.1)", chipBorder: "rgba(129,140,248,0.22)", chipText: "rgba(165,180,252,0.8)" },
-    items: ["Java", "JavaScript", "TypeScript", "Python", "SQL"],
+    color: palette("129,140,248", "165,180,252", "#818cf8"),
+    items: ["Python", "Java", "JavaScript", "TypeScript", "SQL"],
+  },
+  {
+    label: "LLMs & Fine-tuning",
+    icon: "✦",
+    color: palette("251,146,60", "253,186,116", "#fb923c"),
+    items: ["PyTorch", "Hugging Face", "Scikit-Learn"],
+  },
+  {
+    label: "RAG & Agents",
+    icon: "⬡",
+    color: palette("192,132,252", "216,180,254", "#c084fc"),
+    items: ["LangChain", "LangGraph", "LangSmith", "Google ADK", "FAISS"],
+  },
+  {
+    label: "Backend & APIs",
+    icon: "⌥",
+    color: palette("34,211,238", "103,232,249", "#22d3ee"),
+    items: ["FastAPI", "Node.js", "Express.js", "REST APIs"],
+  },
+  {
+    label: "Databases & Data",
+    icon: "◉",
+    color: palette("52,211,153", "110,231,183", "#34d399"),
+    items: ["PostgreSQL", "MongoDB", "Firebase / Firestore", "BigQuery", "Prisma ORM", "Fivetran"],
   },
   {
     label: "Frontend",
     icon: "◈",
-    color: { bg: "rgba(192,132,252,0.08)", border: "rgba(192,132,252,0.2)", accent: "rgba(216,180,254,0.85)", dot: "#c084fc", chipBg: "rgba(192,132,252,0.1)", chipBorder: "rgba(192,132,252,0.22)", chipText: "rgba(216,180,254,0.8)" },
-    items: ["React.js", "Next.js 14", "Tailwind CSS", "ShadcnUI", "HTML", "CSS"],
+    color: palette("244,114,182", "249,168,212", "#f472b6"),
+    items: ["React.js", "Next.js 14", "Tailwind CSS", "ShadcnUI"],
   },
   {
-    label: "Backend",
-    icon: "⌥",
-    color: { bg: "rgba(34,211,238,0.07)", border: "rgba(34,211,238,0.18)", accent: "rgba(103,232,249,0.85)", dot: "#22d3ee", chipBg: "rgba(34,211,238,0.08)", chipBorder: "rgba(34,211,238,0.2)", chipText: "rgba(103,232,249,0.8)" },
-    items: ["Node.js", "Express.js", "FastAPI", "REST APIs"],
+    label: "Automation",
+    icon: "⟳",
+    color: palette("250,204,21", "253,224,71", "#facc15"),
+    items: ["n8n", "Zapier", "Webhooks", "API Integrations"],
   },
   {
-    label: "Databases",
-    icon: "◉",
-    color: { bg: "rgba(52,211,153,0.07)", border: "rgba(52,211,153,0.18)", accent: "rgba(110,231,183,0.85)", dot: "#34d399", chipBg: "rgba(52,211,153,0.08)", chipBorder: "rgba(52,211,153,0.2)", chipText: "rgba(110,231,183,0.8)" },
-    items: ["MongoDB", "PostgreSQL", "Firebase", "Firestore", "Prisma ORM"],
+    label: "Tools & Cloud",
+    icon: "⌘",
+    color: palette("56,189,248", "125,211,252", "#38bdf8"),
+    items: ["Git", "GitHub", "GitHub Actions", "Docker", "Google Cloud", "Vercel"],
+    wide: true,
   },
-  {
-    label: "AI and Machine Learning",
-    icon: "✦",
-    color: { bg: "rgba(251,146,60,0.07)", border: "rgba(251,146,60,0.2)", accent: "rgba(253,186,116,0.85)", dot: "#fb923c", chipBg: "rgba(251,146,60,0.09)", chipBorder: "rgba(251,146,60,0.22)", chipText: "rgba(253,186,116,0.85)" },
-    items: ["LangChain", "LangGraph", "LangSmith", "Scikit-Learn", "PyTorch", "RAG"],
-  }
 ];
 
 export default function Skills() {
@@ -153,6 +183,8 @@ export default function Skills() {
           grid-template-columns: repeat(3, 1fr);
           gap: 24px;
         }
+        /* last card spans two columns so the 3-column grid ends on a full row */
+        @media (min-width: 901px) { .skill-wide { grid-column: span 2; } }
         @media (max-width: 900px) { .skills-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 600px) { .skills-grid { grid-template-columns: 1fr; } }
       `}</style>
@@ -181,7 +213,7 @@ export default function Skills() {
             {groups.map((g, gi) => (
               <div
                 key={g.label}
-                className="skill-group-card reveal"
+                className={`skill-group-card reveal${g.wide ? " skill-wide" : ""}`}
                 style={{
                   background: g.color.bg,
                   border: `1px solid ${g.color.border}`,

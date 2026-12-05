@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
+const RESUME_URL = 'https://drive.google.com/file/d/15xZZnyO4lFP15SK8mmpaOuqEYKi4c9Hk/view?usp=sharing'
+
 export default function Contact() {
   const ref = useRef(null)
   const [copied, setCopied] = useState(false)
@@ -36,7 +38,7 @@ export default function Contact() {
     },
     {
       label: 'Resume',
-      href: 'https://drive.google.com/file/d/1nb4IuOqbjbDuTCHGupml3ZS1nL4sSBsT/view?usp=drivesdk',
+      href: RESUME_URL,
       color: 'rgba(253,186,116,0.75)',
       bg: 'rgba(251,146,60,0.07)',
       border: 'rgba(251,146,60,0.18)',
@@ -153,8 +155,8 @@ export default function Contact() {
           backdrop-filter: blur(10px);
           -webkit-backdrop-filter: blur(10px);
         }
-        .social-card:hover { 
-          transform: translateY(-4px); 
+        .social-card:hover {
+          transform: translateY(-4px);
           box-shadow: 0 6px 20px rgba(0,0,0,0.15);
         }
 
@@ -227,12 +229,12 @@ export default function Contact() {
           <div className="mb-10 reveal" style={{ transitionDelay: '0.08s' }}>
             <span className="avail-pill">
               <span className="avail-dot" />
-              Open to internships · Summer 2026
+              Open to internships
             </span>
           </div>
 
           <p className="reveal text-sm leading-[1.95] font-light mb-12"
-             style={{ color: 'text-white', maxWidth: 460, transitionDelay: '0.1s' }}>
+             style={{ color: 'rgba(255,255,255,0.7)', maxWidth: 460, transitionDelay: '0.1s' }}>
             I'm actively looking for internship opportunities in full-stack development
             or AI engineering.
           </p>
@@ -259,37 +261,36 @@ export default function Contact() {
 
           {/* Social cards */}
           <div className="grid max-w-md grid-cols-3 gap-3 reveal" style={{ transitionDelay: '0.18s' }}>
-           {socials.map(({ label, href, color, bg, border }) => (
-  <a
-    key={label}
-    href={href}
-    className="social-card"
-    style={{ background: bg, border: `1px solid ${border}` }}
-    target="_blank"
-    rel="noopener noreferrer"
-    
-  >
-    <span className="social-label" style={{ color }}>{label}</span>
-    <svg
-      className="social-arrow"
-      width="10"
-      height="10"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-      style={{ color }}
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={1.5}
-        d="M7 17L17 7M17 7H7M17 7v10"
-      />
-    </svg>
-  </a>
-))}
+            {socials.map(({ label, href, color, bg, border }) => (
+              <a
+                key={label}
+                href={href}
+                className="social-card"
+                style={{ background: bg, border: `1px solid ${border}` }}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="social-label" style={{ color }}>{label}</span>
+                <svg
+                  className="social-arrow"
+                  width="10"
+                  height="10"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  style={{ color }}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M7 17L17 7M17 7H7M17 7v10"
+                  />
+                </svg>
+              </a>
+            ))}
+          </div>
 
-        </div>
         </div>
 
         {/* Footer */}

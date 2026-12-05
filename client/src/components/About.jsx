@@ -27,7 +27,7 @@ export default function About() {
     },
     {
       label: 'Year',
-      value: '2nd Year  ·  2024 – 2029',
+      value: '3rd Year  ·  2024 – 2029',
       icon: '⬡',
       color: { bg: 'rgba(34,211,238,0.07)', border: 'rgba(34,211,238,0.16)', accent: 'rgba(103,232,249,0.7)', dot: '#22d3ee' },
     },
@@ -213,7 +213,7 @@ export default function About() {
 
               <p className="reveal text-[15px] font-light leading-relaxed"
                  style={{ color: 'rgba(255,255,255,0.7)', transitionDelay: '0.1s', maxWidth: 420 }}>
-                I'm a second-year CS + AI student who enjoys building things
+                I'm a third-year CS + AI student who enjoys building things
                 end-to-end — from designing APIs to writing clean React UIs.
                 I care about code that's readable, products that feel intentional,
                 and designs that don't get in the way.
@@ -222,7 +222,7 @@ export default function About() {
               <p className="reveal text-[15px] font-light leading-relaxed"
                  style={{ color: 'rgba(255,255,255,0.7)', transitionDelay: '0.15s', maxWidth: 420 }}>
                 Right now I'm diving deep into{' '}
-                <span className="text-white font-medium">Generative AI</span>
+                <span className="font-medium text-white">Generative AI</span>
                 {' '}— how LLMs can be woven into real products. I work across
                 Java, Python, and JavaScript depending on what the problem needs.
               </p>
